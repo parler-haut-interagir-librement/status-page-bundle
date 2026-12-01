@@ -1,0 +1,65 @@
+<!-- phil-dev source-sha256=43c470cf0dce3b48e2e7c2ba5052682648141e2bf4bd16b1a4f3a9f315e3a9e8 -->
+# Journal des modifications
+
+[English](CHANGELOG.md)
+
+Tous les changements notables de `phil/status-page-bundle` sont consignés dans ce fichier.
+
+Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## Non publié
+
+La prochaine version est la 0.1.3-alpha.
+
+### Modifié
+
+- La planification `phil_status_page` a un état par défaut : le bundle ajoute en tête `stateful: true` et
+  `process_only_last_missed_run: true` à `scheduler.schedules.phil_status_page` de Symfony 8.2, pour qu'un *worker* qui
+  redémarre reprenne où le précédent s'est arrêté, envoie une seule fois une exécution manquée, et tourne sous le verrou
+  `scheduler_phil_status_page` de `lock.factory` quand ce service existe. Le `scheduler.schedules.phil_status_page` de
+  l'application passe par-dessus ces options ; la doc dit comment partager le pool et le verrou entre hôtes.
+
+### Sécurité
+
+- Exige `phil/url` 0.1.2-alpha, qui lit un chemin comme l'ouvre un navigateur, pour que `..` et ses encodages ne passent
+  plus un préfixe permis ; les versions antérieures ne sont plus acceptées.
+
+## 0.1.2-alpha - 2026-11-25
+
+### Sécurité
+
+- Exige `twig/twig` 3.31.1 ou plus récent, qui corrige les avis sur son bac à sable publiés le 2026-11-24.
+
+## 0.1.1-alpha - 2026-11-24
+
+### Modifié
+
+- Un test des stockages emploie un *stub* au lieu d'un *mock* qui n'attend rien, ce que PHPUnit signale.
+- Exige la dernière mineure de chaque dépendance (`twig/twig` 3.31, `symfony/ux-twig-component` 3.8), and of each
+  development requirement (`league/flysystem` 3.36, `league/flysystem-memory` 3.31, `phil/ux-kit` 0.5,
+  `symfony/cache-contracts` 3.8).
+
+## 0.1.0-alpha - 2026-11-13
+
+### Ajouté
+
+- `PhilStatusPageBundle` et sa configuration `phil_status_page` : le titre, la source, les composants, les
+  enregistrements, l'historique, le cache, la disposition, le sous-dossier du kit et l'instantané.
+- Le domaine : `ComponentStatus` et son ordre, `IncidentState`, `Component`, `Incident` avec ses mises à jour,
+  `ScheduledMaintenance`, `StatusPage`, et `InvalidStatusRecord` et `UnknownSnapshotTarget` sous `StatusPageException`.
+- `StatusPageBuilder`, qui assemble la page au présent de l'horloge à partir d'une source d'états et d'un stockage
+  d'enregistrements.
+- Les sources d'états : `DeclaredStatuses`, et `MonitoringStatuses`, qui lit les vérifications, les tâches et le mode
+  maintenance de `phil/monitoring-bundle`, détecté par `MonitoringPass`, et garde les états dans un pool de cache.
+- `RecordsReader` et les stockages d'enregistrements : `ConfiguredRecords` et `JsonFileRecords`, avec la cible de
+  fuzzing `status-records`.
+- La page à `/status`, son JSON à `/status.json` et son fil Atom à `/status.atom`, servis par `StatusPageController`
+  sans script, ni témoin ni session ; `JsonDocument`, `AtomFeed` et `TwigPageRenderer`.
+- Les gabarits, dessinés avec les recettes Card et Badge du kit PHIL UX, les fonctions Twig `phil_status_kit()` et
+  `phil_status_variant()`, et les traductions en anglais et en français.
+- L'instantané — `index.html`, `status.json`, `feed.atom` — écrit par `SnapshotPush` et donné aux cibles par
+  `SnapshotPublisher` : `DirectoryPublisher`, `FlysystemPublisher`, ou un éditeur propre à l'application.
+- `phil:status-page:push`, le message `PushStatusSnapshot` et son handler, et la planification `phil_status_page`.
+- La recette Flex, sous `recipe/`.
+- La documentation dans `doc/`, un fichier par sujet, indexée par le README.
+- `CONTRIBUTING.md`, `SECURITY.md` et `CODE_OF_CONDUCT.md`.
