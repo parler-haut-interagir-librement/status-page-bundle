@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=43c470cf0dce3b48e2e7c2ba5052682648141e2bf4bd16b1a4f3a9f315e3a9e8 -->
+<!-- phil-dev source-sha256=e1f37a73d795d84e0c1d8526d4f7b5793fcb9513a1ff33446e477397371b91b2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,19 @@ Tous les changements notables de `phil/status-page-bundle` sont consignés dans 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.4-alpha - 2026-12-11
 
-La prochaine version est la 0.1.3-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-twig-component`), pour son durcissement des requêtes auxquelles les composants
+  répondent ; les versions antérieures ne sont plus acceptées.
+
+### Modifié
+
+- Exige `phil/url` 0.1.6-alpha, publiée en même temps que cette version ; les versions antérieures ne sont plus
+  acceptées.
+
+## 0.1.3-alpha - 2026-12-01
 
 ### Modifié
 
