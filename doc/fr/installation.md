@@ -1,10 +1,10 @@
-<!-- phil-dev source-sha256=7d06e139300b6200f1034016e581dd10b621906fd99cb5cfc9b410d96a53403f -->
+<!-- phil-dev source-sha256=2d6aee4eaa3952a2d499b34fd130290e6e5f14c96fbc17fe4c38802743bb7074 -->
 # Installation
 
 ## Prérequis
 
 - PHP 8.5 ou une version plus récente, avec `ext-dom` et `ext-mbstring`.
-- Symfony 8.2 ou une version plus récente : FrameworkBundle, TwigBundle et le composant Routing.
+- Symfony 8.2.2 ou une version plus récente : FrameworkBundle, TwigBundle et le composant Routing.
 - Twig 3.21 ou une version plus récente et Symfony UX Twig Component 3.7 ou une version plus récente.
 - Les recettes `card` et `badge` du kit PHIL UX, ou du kit Shadcn, installées par le Symfony UX Toolkit.
 
@@ -48,8 +48,8 @@ Les gabarits dessinent leurs parties avec des recettes du kit PHIL UX, installé
 depuis `vendor/` :
 
 ```sh
-php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 Elles ont les noms, les propriétés et les blocs du kit Shadcn du Toolkit : un site sous Tailwind les installe donc

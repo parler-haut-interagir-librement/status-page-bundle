@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=050dec441799257d08a83f6592df38a47395c9139b720b5ca849f620c9831d04 -->
+<!-- phil-dev source-sha256=6bf151e2ccbb8de33acd02f35826e4977b97896cf4b22ecbdf2ecc865ee50fbc -->
 # phil/status-page-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/status-page-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/status-page-bundle)
 
 **La page d'état d'un service — composants, incidents, maintenances planifiées et historique — servie par
 l'application, et un instantané statique de cette page publié hors de l'infrastructure surveillée.**
@@ -55,8 +57,8 @@ C'est un bundle Symfony ; `phil/monitoring-bundle`, Flysystem, la console, Messe
 
 ```sh
 composer require phil/status-page-bundle
-php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ```yaml
@@ -83,7 +85,7 @@ phil_status_page:
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente avec `ext-dom` et `ext-mbstring`, Symfony 8.2 ou une version plus récente, Twig
+PHP 8.5 ou une version plus récente avec `ext-dom` et `ext-mbstring`, Symfony 8.2.2 ou une version plus récente, Twig
 3.21 et Symfony UX Twig Component 3.7 ; `phil/url`.
 
 ## Contribuer
