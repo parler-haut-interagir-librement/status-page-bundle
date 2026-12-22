@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=44a5ed25efdf80afb18efb001a7b3eadd9309d05a4bac447612ffbe07803470f -->
+<!-- phil-dev source-sha256=c3df1dae538b841c27a1d9c9fd5bfac9520049dfd24ef8ebbef3e478e4c232fa -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/status-page-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/monitoring-bundle` 0.5, la version mineure publiée le 2026-12-18, et
+  aucune plus ancienne.
+- Le noyau de test dessine avec le kit UX de sa propre copie de travail : il lisait d'abord celui du dépôt principal, si
+  bien que les tests lancés dans un worktree prouvaient une autre version du kit.
+
+### Retiré
+
+- Le kit Shadcn n'est plus proposé pour les recettes de la page : `phil/ux-kit-shadcn` est abandonné, et la page se
+  dessine avec `phil/ux-kit-bundle` seul.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.1.6-alpha - 2026-12-18
 
