@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c3df1dae538b841c27a1d9c9fd5bfac9520049dfd24ef8ebbef3e478e4c232fa -->
+<!-- phil-dev source-sha256=cb180b12c03d5d46a57bbb75339769bf511c3356b83f37d7a8ae96857681c953 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/status-page-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Modifié
+
+- **Rupture.** Le bundle exige `phil/ux-kit-bundle` 0.11, dont le bundle est à enregistrer, et nomme les recettes par
+  son `phil_ux_kit()`. L'option `phil_status_page.kit_subdirectory`, la classe `KitComponents` et
+  `phil_status_kit()` disparaissent : écrivez `phil_ux_kit.components.subdirectory` à la place de l'option, et
+  `phil_ux_kit()` à la place de `phil_status_kit()` dans un gabarit qui remplace l'un de ceux du bundle.
+- Les recettes qu'appellent les gabarits sont déclarées dans `composer.json` : le kit journalise celles que
+  l'application n'a pas installées, avec les commandes qui les installent.
+- Les styles d'un instantané enregistré sans feuille de style trouvent les cartes par leur `data-slot`, que toute
+  version de la recette Card écrit : `phil/ux-kit-bundle` 0.11 n'écrit plus `isCard` ni `isCardTitle`.
+- Les dépendances de développement acceptent `phil/monitoring-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.5.
 
 ## 0.2.0-alpha - 2026-12-22
 
